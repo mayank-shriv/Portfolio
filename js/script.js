@@ -43,6 +43,7 @@ updateNavigation();
 const button = document.querySelector('#contactBtn');
 const audio = document.querySelector('#samsungAudio');
 const statusText = document.querySelector('#audioStatus');
+const contactSection = document.querySelector('#contact');
 const playLabel = button.textContent.trim();
 
 button.hidden = false;
@@ -56,12 +57,20 @@ button.addEventListener('click', async () => {
   try {
     await audio.play();
   } catch (error) {
-    if (error.name !== 'AbortError') statusText.textContent = 'Audio unavailable. Please try again.';
+    if (error.name !== 'AbortError') {
+      statusText.textContent = 'Audio unavailable. Opening contact information.';
+      contactSection.scrollIntoView({ behavior: 'smooth' });
+    }
   }
 });
 audio.addEventListener('play', () => { button.textContent = 'Stop audio'; });
 audio.addEventListener('pause', () => { button.textContent = playLabel; });
+audio.addEventListener('ended', () => {
+  button.textContent = playLabel;
+  contactSection.scrollIntoView({ behavior: 'smooth' });
+});
 audio.addEventListener('error', () => {
   button.textContent = playLabel;
-  statusText.textContent = 'Audio unavailable.';
+  statusText.textContent = 'Audio unavailable. Opening contact information.';
+  contactSection.scrollIntoView({ behavior: 'smooth' });
 });
