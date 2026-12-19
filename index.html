@@ -21,11 +21,11 @@
   <meta property="twitter:description" content="Portfolio showcasing web development projects and skills.">
 
   <!-- Theme Color for Android Chrome -->
-  <meta name="theme-color" content="#394bd5">
+  <meta name="theme-color" content="#0d1117">
   <meta name="mobile-web-app-capable" content="yes">
 
   <!-- Android Chrome Address Bar Color -->
-  <meta name="msapplication-navbutton-color" content="#394bd5">
+  <meta name="msapplication-navbutton-color" content="#0d1117">
 
   <!-- PWA Manifest -->
   <link rel="manifest" href="manifest.json">
@@ -67,7 +67,7 @@
   <!-- Navigation Bar -->
   <nav class="navbar" id="navbar" aria-label="Primary">
     <div class="nav-container">
-      <a href="#home" class="nav-logo"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Portfolio</a>
+      <a href="#home" class="nav-logo"><span aria-hidden="true">&gt;_</span> mayank</a>
 
       <button class="nav-toggle" id="navToggle" hidden aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation menu">
         <span></span>
@@ -90,14 +90,23 @@
     <section class="section hero" id="home">
       <div class="container hero-content">
         <div class="intro">
-          <p class="hero-greeting">Hello, I'm</p>
+          <p class="hero-greeting" aria-hidden="true"><span>$</span> whoami</p>
           <h1>Mayank <span>Shrivastava</span></h1>
-          <p class="hero-subtitle">Full Stack Developer</p>
+          <p class="hero-subtitle">Full Stack Developer<span class="cursor" aria-hidden="true"></span></p>
           <p class="hero-description">I build user-friendly web applications with clean, maintainable code.
             I'm growing my full-stack skills with a focus on APIs, databases and server-side logic.</p>
           <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary" aria-label="View My Mehnat (projects)">View My Mehnat <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-          <a href="mailto:shrivastavamayank01922@gmail.com" class="btn btn-secondary">
+            <a href="#projects" class="btn btn-primary">View Projects <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            <button hidden class="btn btn-secondary" id="contactBtn" aria-controls="samsungAudio contact" aria-describedby="soundHint">
+              <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M11 4 5 9H2v6h3l6 5zM15 9q3 3 0 6M18 5q7 7 0 14"/>
+              </svg>
+              <span>Contact Me</span>
+            </button>
+          </div>
+          <span id="soundHint" hidden>Plays a sound before opening contact details. Use Contact in the menu to skip the sound.</span>
+          <div class="hero-profiles">
+          <a href="mailto:shrivastavamayank01922@gmail.com" class="email-link">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
               aria-hidden="true">
@@ -106,15 +115,35 @@
             </svg>
             <span>Send Email</span>
           </a>
-          <button hidden class="btn btn-secondary" id="contactBtn" aria-controls="samsungAudio contact">
-            <span>Contact Me</span>
-          </button>
+            <a href="https://github.com/mayank-shriv" class="social-link" target="_blank" rel="noopener noreferrer"
+              aria-label="GitHub Profile" title="GitHub">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                </path>
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/in/mayank-shriv20/" class="social-link" target="_blank"
+              rel="noopener noreferrer" aria-label="LinkedIn Profile" title="LinkedIn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
           </div>
           <p role="status" id="audioStatus"></p>
         </div>
-        <div class="portrait">
-          <img src="assets/Mayank_Picture.jpg" alt="Mayank Shrivastava" width="864" height="967" fetchpriority="high">
-          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a8 3.5 0 1 0 16 0 8 3.5 0 1 0-16 0v12a8 3.5 0 0 0 16 0V6M4 12a8 3.5 0 0 0 16 0"/></svg>
+        <div class="spidey" role="img" aria-label="Spider-Man mask in a code editor tab">
+          <div class="file-bar" aria-hidden="true"><span>JS</span> spidey.js</div>
+          <div class="web">
+            <div class="mask">
+              <span class="lens"></span>
+              <span class="lens"></span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -123,7 +152,7 @@
     <section class="section" id="about">
       <div class="container">
         <div class="about-content">
-            <h2 class="section-title">About Me</h2>
+            <h2 class="section-title"><span aria-hidden="true">// </span>About Me</h2>
           <div class="about-text">
             <p>
               I am an aspiring backend-focused developer with a strong interest in building reliable and efficient
@@ -162,7 +191,7 @@
     <!-- Skills Section -->
     <section class="section" id="skills">
       <div class="container">
-        <h2 class="section-title">Skills & Technologies</h2>
+        <h2 class="section-title"><span aria-hidden="true">// </span>Skills & Technologies</h2>
 
         <div class="skills-grid">
           <div class="skill-category">
@@ -206,7 +235,7 @@
     <!-- Projects Section -->
     <section class="section" id="projects">
       <div class="container">
-        <h2 class="section-title">Featured Projects</h2>
+        <h2 class="section-title"><span aria-hidden="true">// </span>Featured Projects</h2>
 
         <div class="projects-grid">
           <!-- Project 1 -->
@@ -281,7 +310,7 @@
     <section class="section" id="contact">
       <div class="container">
         <div class="contact-content">
-          <h2 class="section-title">Get In Touch</h2>
+          <h2 class="section-title"><span aria-hidden="true">// </span>Get In Touch</h2>
           <p class="contact-description">
             I'm always open to new opportunities, collaborations, or just a friendly chat.
             Feel free to reach out!
@@ -289,16 +318,20 @@
 
           <div class="contact-methods">
             <div class="contact-card">
-              <img src="assets/mail.png" alt="" class="contact-icon-img">
               <div class="contact-label">Email</div>
-              <a href="mailto:shrivastavamayank01922@gmail.com" class="contact-value">shrivastavamayank01922@gmail.com</a>
+              <a href="mailto:shrivastavamayank01922@gmail.com" class="contact-value">shrivastavamayank01922@<wbr>gmail.com</a>
             </div>
 
             <div class="contact-card">
-              <img src="assets/phoneIcon.png" alt="" class="contact-icon-img">
               <div class="contact-label">Phone</div>
               <a href="tel:+919335341603" class="contact-value">9335341603</a>
             </div>
+          </div>
+
+          <div class="contact-audio">
+            <label for="samsungAudio">Samsung ka Number</label>
+            <audio id="samsungAudio" controls preload="metadata" src="assets/yehmerasamsoongkanumberhai.mp3"></audio>
+            <p role="status" id="playerStatus"></p>
           </div>
 
           <div class="social-links">
@@ -349,11 +382,6 @@
         <p>&copy; 2026 Mayank Shrivastava. Built with Paseena and lots of Chai</p>
       </div>
     </footer>
-
-    <!-- Audio for Button Sound Effect -->
-    <audio id="samsungAudio" preload="none">
-      <source src="assets/yehmerasamsoongkanumberhai.mp3" type="audio/mpeg">
-    </audio>
 
     <!-- Scripts -->
     <script src="js/script.js"></script>

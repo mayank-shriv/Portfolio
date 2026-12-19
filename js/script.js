@@ -25,7 +25,7 @@ document.addEventListener('keydown', event => {
 });
 
 function updateNavigation() {
-  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
   const marker = navbar.offsetHeight + 24;
   let current = 0;
   sections.forEach((section, i) => {
@@ -43,34 +43,60 @@ updateNavigation();
 const button = document.querySelector('#contactBtn');
 const audio = document.querySelector('#samsungAudio');
 const statusText = document.querySelector('#audioStatus');
-const contactSection = document.querySelector('#contact');
-const playLabel = button.textContent.trim();
+const playerStatus = document.querySelector('#playerStatus');
+const audioLabel = button.querySelector('span');
+const playLabel = audioLabel.textContent;
+let openContactOnEnd = false;
+
+function showAudioMessage(message) {
+  statusText.textContent = message;
+  playerStatus.textContent = message;
+}
+
+function playbackFailed(error) {
+  openContactOnEnd = false;
+  audioLabel.textContent = playLabel;
+  showAudioMessage(error?.name === 'NotAllowedError'
+    ? 'Playback blocked. Use the audio player in Contact.'
+    : 'Could not load the sound. Press Contact Me to retry.');
+}
 
 button.hidden = false;
 button.addEventListener('click', async () => {
-  statusText.textContent = '';
   if (!audio.paused) {
+    openContactOnEnd = false;
     audio.pause();
     audio.currentTime = 0;
+    showAudioMessage('');
     return;
   }
+  openContactOnEnd = true;
+  showAudioMessage('Loading audio...');
   try {
+    // Keep play() inside the click gesture for mobile browsers.
+    if (audio.error) audio.load();
     await audio.play();
   } catch (error) {
-    if (error.name !== 'AbortError') {
-      statusText.textContent = 'Audio unavailable. Opening contact information.';
-      contactSection.scrollIntoView({ behavior: 'smooth' });
-    }
+    if (error.name !== 'AbortError') playbackFailed(error);
   }
 });
-audio.addEventListener('play', () => { button.textContent = 'Stop audio'; });
-audio.addEventListener('pause', () => { button.textContent = playLabel; });
+
+audio.addEventListener('playing', () => {
+  audioLabel.textContent = 'Stop audio';
+  showAudioMessage(audio.muted || audio.volume === 0
+    ? 'Audio is muted. Check the player in Contact.'
+    : '');
+});
+audio.addEventListener('volumechange', () => {
+  if (!audio.paused && !audio.muted && audio.volume > 0) showAudioMessage('');
+});
+audio.addEventListener('pause', () => {
+  audioLabel.textContent = playLabel;
+  if (!audio.ended) openContactOnEnd = false;
+});
 audio.addEventListener('ended', () => {
-  button.textContent = playLabel;
-  contactSection.scrollIntoView({ behavior: 'smooth' });
+  audioLabel.textContent = playLabel;
+  if (openContactOnEnd) document.querySelector('#contact').scrollIntoView();
+  openContactOnEnd = false;
 });
-audio.addEventListener('error', () => {
-  button.textContent = playLabel;
-  statusText.textContent = 'Audio unavailable. Opening contact information.';
-  contactSection.scrollIntoView({ behavior: 'smooth' });
-});
+audio.addEventListener('error', () => playbackFailed(audio.error));
