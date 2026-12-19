@@ -9,36 +9,67 @@
   <meta name="keywords" content="portfolio, web developer, software engineer, frontend, backend, full stack">
   <meta name="author" content="Mayank Shrivastava">
 
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mayank Shrivastava - Full Stack Developer Portfolio">
+  <meta property="og:description"
+    content="Portfolio showcasing web development projects, skills in Node.js, Express, MongoDB, and modern web technologies.">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:title" content="Mayank Shrivastava - Full Stack Developer">
+  <meta property="twitter:description" content="Portfolio showcasing web development projects and skills.">
+
   <!-- Theme Color for Android Chrome -->
-  <meta name="theme-color" content="#6366f1">
+  <meta name="theme-color" content="#394bd5">
   <meta name="mobile-web-app-capable" content="yes">
 
   <!-- Android Chrome Address Bar Color -->
-  <meta name="msapplication-navbutton-color" content="#6366f1">
+  <meta name="msapplication-navbutton-color" content="#394bd5">
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
 
   <title>Mayank Shrivastava - Portfolio | Web Developer & Software Engineer</title>
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/code.png">
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
-
   <!-- Stylesheet -->
   <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mayank Shrivastava",
+    "jobTitle": "Full Stack Developer",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Freelance"
+    },
+    "sameAs": [
+      "https://github.com/mayank-shriv",
+      "https://www.linkedin.com/in/mayank-shriv20/",
+      "https://leetcode.com/u/mayank_shriv07/",
+      "https://www.instagram.com/mayank_shriv07/"
+    ],
+    "knowsAbout": ["Node.js", "Express", "MongoDB", "JavaScript", "Python", "MySQL", "HTML", "CSS", "REST APIs"]
+  }
+  </script>
 </head>
 
 <body>
-  <!-- Navigation Bar -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="#home" class="nav-logo">Portfolio</a>
+  <!-- Skip Navigation Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
+  <!-- Navigation Bar -->
+  <nav class="navbar" id="navbar" aria-label="Primary">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Portfolio</a>
+
+      <button class="nav-toggle" id="navToggle" hidden aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation menu">
         <span></span>
         <span></span>
         <span></span>
@@ -55,350 +86,278 @@
   </nav>
 
   <!-- Hero Section -->
-  <section class="section hero" id="home">
-    <div class="hero-bg" id="heroBg"></div>
-    <div class="container hero-content">
-      <p class="hero-greeting">👋 Hello, I'm</p>
-      <h1 class="hero-title gradient-text">Mayank Shrivastava</h1>
-      <p class="hero-subtitle" id="typedText">Full Stack Developer</p>
-      <p class="hero-description">
-        I build user-friendly web applications with clean, maintainable code and a focus on real-world problem solving.
-        Currently expanding my skills in full-stack web development.
-      </p>
-      <div class="hero-cta">
-        <a href="#projects" class="btn btn-primary">
-          <span>View My Mehnat </span>
-          <span>→</span>
-        </a>
-        <a href="mailto:shrivastavamayank01922@gmail.com" class="btn btn-secondary">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-            style="margin-right: 8px;">
-            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-          </svg>
-          <span>Send Email</span>
-        </a>
-        <a href="#contact" class="btn btn-secondary" id="contactBtn">
-          <span>Samsung ka Number</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- About Section -->
-  <section class="section" id="about">
-    <div class="container">
-      <div class="about-content fade-in">
-        <div class="about-image-container">
-          <img src="assets/Mayank_Picture.jpg" alt="Mayank Shrivastava - Profile Picture" class="about-image">
-        </div>
-
-        <div class="about-text">
-          <h2 class="section-title">About Me</h2>
-          <p>
-            I am an aspiring backend-focused developer with a strong interest in building reliable and efficient
-            server-side applications. I enjoy turning ideas into working solutions by writing clean, structured, and
-            scalable code, while continuously improving my understanding of backend technologies.
-          </p>
-          <p>
-            My journey in software development began around six months ago. Since then, I have been actively learning
-            and working on backend concepts such as APIs, databases, and server-side logic through hands-on projects and
-            consistent practice. I focus on strengthening my fundamentals and applying them to real-world use cases.
-          </p>
-
-
-          <p>Outside of coding, I spend time exploring backend architectures, learning new technologies, and
-            understanding how scalable systems are designed. I also enjoy engaging with developer content and improving
-            my skills through documentation, tutorials, and community resources.</p>
-
-          <div class="about-highlights">
-            <div class="highlight-card">
-              <div class="highlight-number">6+</div>
-              <div class="highlight-label">Months Experience</div>
-            </div>
-            <div class="highlight-card">
-              <div class="highlight-number">10+</div>
-              <div class="highlight-label">Projects Completed</div>
-            </div>
-
+  <main id="main-content" tabindex="-1">
+    <section class="section hero" id="home">
+      <div class="container hero-content">
+        <div class="intro">
+          <p class="hero-greeting">Hello, I'm</p>
+          <h1>Mayank <span>Shrivastava</span></h1>
+          <p class="hero-subtitle">Full Stack Developer</p>
+          <p class="hero-description">I build user-friendly web applications with clean, maintainable code.
+            I'm growing my full-stack skills with a focus on APIs, databases and server-side logic.</p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary" aria-label="View My Mehnat (projects)">View My Mehnat <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          <a href="mailto:shrivastavamayank01922@gmail.com" class="btn btn-secondary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span>Send Email</span>
+          </a>
           </div>
+        </div>
+        <div class="portrait">
+          <img src="assets/Mayank_Picture.jpg" alt="Mayank Shrivastava" width="864" height="967" fetchpriority="high">
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a8 3.5 0 1 0 16 0 8 3.5 0 1 0-16 0v12a8 3.5 0 0 0 16 0V6M4 12a8 3.5 0 0 0 16 0"/></svg>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Skills Section -->
-  <section class="section" id="skills">
-    <div class="container">
-      <h2 class="section-title">Skills & Technologies</h2>
-
-      <div class="skills-grid">
-        <div class="skill-category fade-in">
-          <h3><span class="skill-icon">💻</span> Frontend</h3>
-          <div class="skill-tags">
-            <span class="skill-tag">HTML5</span>
-            <span class="skill-tag">CSS3</span>
-            <span class="skill-tag">JavaScript</span>
-          </div>
-        </div>
-
-        <div class="skill-category fade-in">
-          <h3><span class="skill-icon">⚙️</span> Backend</h3>
-          <div class="skill-tags">
-            <span class="skill-tag">Node.js</span>
-            <span class="skill-tag">Express</span>
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">MySQL</span>
-            <span class="skill-tag">MongoDB</span>
-            <span class="skill-tag">REST APIs</span>
-
-          </div>
-        </div>
-
-        <div class="skill-category fade-in">
-          <h3><span class="skill-icon">🛠️</span> Tools & Others</h3>
-          <div class="skill-tags">
-            <span class="skill-tag">Git & Github</span>
-            <span class="skill-tag">Basic Docker</span>
-            <span class="skill-tag">MongoDb Atlas</span>
-
-            <span class="skill-tag">Basic Figma</span>
-            <span class="skill-tag">Postman</span>
-            <span class="skill-tag">VS Code</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects Section -->
-  <section class="section" id="projects">
-    <div class="container">
-      <h2 class="section-title">Featured Projects</h2>
-
-      <div class="projects-grid">
-        <!-- Project 1 -->
-        <div class="project-card stagger-in">
-          <div class="project-image">🎬</div>
-          <div class="project-content">
-            <h3 class="project-title">Video Streaming Platform</h3>
-            <p class="project-description">
-              A modern video streaming platform with user authentication, video upload/playback,
-              and real-time interactions. Built with Node.js, Express, and MongoDB.
+    <!-- About Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-content">
+            <h2 class="section-title">About Me</h2>
+          <div class="about-text">
+            <p>
+              I am an aspiring backend-focused developer with a strong interest in building reliable and efficient
+              server-side applications. I enjoy turning ideas into working solutions by writing clean, structured, and
+              scalable code, while continuously improving my understanding of backend technologies.
             </p>
-            <div class="project-tech">
-              <span class="tech-tag">Node.js</span>
-              <span class="tech-tag">Express</span>
-              <span class="tech-tag">MongoDB</span>
-              <span class="tech-tag">JavaScript</span>
+            <p>
+              My journey in software development began around six months ago. Since then, I have been actively learning
+              and working on backend concepts such as APIs, databases, and server-side logic through hands-on projects
+              and
+              consistent practice. I focus on strengthening my fundamentals and applying them to real-world use cases.
+            </p>
+
+
+            <p>Outside of coding, I spend time exploring backend architectures, learning new technologies, and
+              understanding how scalable systems are designed. I also enjoy engaging with developer content and
+              improving
+              my skills through documentation, tutorials, and community resources.</p>
+
+          </div>
+            <div class="about-highlights">
+              <div class="highlight-card">
+                <div class="highlight-number">6+</div>
+                <div class="highlight-label">Months Experience</div>
+              </div>
+              <div class="highlight-card">
+                <div class="highlight-number">10+</div>
+                <div class="highlight-label">Projects Completed</div>
+              </div>
+
             </div>
-            <div class="project-links">
-              <a href="#" class="project-link" target="_blank" rel="noopener noreferrer">
-                <span>🔗</span>
-                <span>Live Demo</span>
-              </a>
-              <a href="#" class="project-link" target="_blank" rel="https://github.com/mayank-shriv">
-                <span>💻</span>
-                <span>GitHub</span>
-              </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+      <div class="container">
+        <h2 class="section-title">Skills & Technologies</h2>
+
+        <div class="skills-grid">
+          <div class="skill-category">
+            <h3><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg> Frontend</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">HTML5</span>
+              <span class="skill-tag">CSS3</span>
+              <span class="skill-tag">JavaScript</span>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <h3><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a8 3.5 0 1 0 16 0 8 3.5 0 1 0-16 0v12a8 3.5 0 0 0 16 0V6M4 12a8 3.5 0 0 0 16 0"/></svg> Backend</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Node.js</span>
+              <span class="skill-tag">Express</span>
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">MySQL</span>
+              <span class="skill-tag">MongoDB</span>
+              <span class="skill-tag">REST APIs</span>
+
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <h3><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"/></svg> Tools & Others</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Git &amp; GitHub</span>
+              <span class="skill-tag">Basic Docker</span>
+              <span class="skill-tag">MongoDB Atlas</span>
+
+              <span class="skill-tag">Basic Figma</span>
+              <span class="skill-tag">Postman</span>
+              <span class="skill-tag">VS Code</span>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Project 2 -->
-        <div class="project-card stagger-in">
-          <div class="project-image">🎓</div>
-          <div class="project-content">
-            <h3 class="project-title">Student Management System</h3>
-            <p class="project-description">
-              Comprehensive system for managing students, faculty, courses, attendance, and
-              exams with intuitive UI and robust backend architecture.
-            </p>
-            <div class="project-tech">
-              < <span class="tech-tag">Node.js</span>
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <h2 class="section-title">Featured Projects</h2>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <div class="project-card">
+            <div class="project-image"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20v16H2zM10 8l6 4-6 4z"/></svg></div>
+            <div class="project-content">
+              <h3 class="project-title">Video Streaming Platform</h3>
+              <p class="project-description">
+                A modern video streaming platform with user authentication, video upload/playback,
+                and real-time interactions. Built with Node.js, Express, and MongoDB.
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">Node.js</span>
+                <span class="tech-tag">Express</span>
+                <span class="tech-tag">MongoDB</span>
+                <span class="tech-tag">JavaScript</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/mayank-shriv/Video_Streaming_Plateform" aria-label="GitHub for Video Streaming Platform">GitHub</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="project-card">
+            <div class="project-image"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 9l11-5 11 5-11 5zM5 11v6q7 5 14 0v-6M22 10v7"/></svg></div>
+            <div class="project-content">
+              <h3 class="project-title">Student Management System</h3>
+              <p class="project-description">
+                Comprehensive system for managing students, faculty, courses, attendance, and
+                exams with intuitive UI and robust backend architecture.
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">Node.js</span>
                 <span class="tech-tag">Railway MySQL</span>
                 <span class="tech-tag">HTML, CSS, JS</span>
+              </div>
+              <div class="project-links">
+                <a href="https://student-management-system-xfxz.onrender.com" aria-label="Live demo for Student Management System">Live demo</a>
+                <a href="https://github.com/mayank-shriv/Student_Management_System" aria-label="GitHub for Student Management System">GitHub</a>
+              </div>
             </div>
-            <div class="project-links">
-              <a href="#" class="project-link" target="_blank" rel="noopener noreferrer">
-                <span>🔗</span>
-                <span>Live Demo</span>
-              </a>
-              <a href="#" class="project-link" target="_blank" rel="noopener noreferrer">
-                <span>💻</span>
-                <span>GitHub</span>
-              </a>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="project-card">
+            <div class="project-image"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM3 8h18M7 12l3 2-3 2m6 0h4"/></svg></div>
+            <div class="project-content">
+              <h3 class="project-title">VS Code Themed Mini Projects</h3>
+              <p class="project-description">
+                Collection of mini projects with VS Code theme, featuring syntax-highlighted
+                code displays and modern animations for an immersive experience.
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">HTML5</span>
+                <span class="tech-tag">CSS3</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">Responsive</span>
+              </div>
+              <div class="project-links">
+                <a href="https://mayank-shriv.github.io/Basic_Frontend_Project/" aria-label="Live demo for VS Code Themed Mini Projects">Live demo</a>
+                <a href="https://github.com/mayank-shriv/Basic_Frontend_Project" aria-label="GitHub for VS Code Themed Mini Projects">GitHub</a>
+              </div>
             </div>
           </div>
         </div>
+        <p class="project-profile"><a href="https://github.com/mayank-shriv">View my GitHub profile &nearr;</a></p>
+      </div>
+    </section>
 
-        <!-- Project 3 -->
-        <div class="project-card stagger-in">
-          <div class="project-image">🎨</div>
-          <div class="project-content">
-            <h3 class="project-title">VS Code Themed Mini Projects</h3>
-            <p class="project-description">
-              Collection of mini projects with VS Code theme, featuring syntax-highlighted
-              code displays and modern animations for an immersive experience.
-            </p>
-            <div class="project-tech">
-              <span class="tech-tag">HTML5</span>
-              <span class="tech-tag">CSS3</span>
-              <span class="tech-tag">JavaScript</span>
-              <span class="tech-tag">Responsive</span>
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-content">
+          <h2 class="section-title">Get In Touch</h2>
+          <p class="contact-description">
+            I'm always open to new opportunities, collaborations, or just a friendly chat.
+            Feel free to reach out!
+          </p>
+
+          <div class="contact-methods">
+            <div class="contact-card">
+              <img src="assets/mail.png" alt="" class="contact-icon-img">
+              <div class="contact-label">Email</div>
+              <a href="mailto:shrivastavamayank01922@gmail.com" class="contact-value">shrivastavamayank01922@gmail.com</a>
             </div>
-            <div class="project-links">
-              <a href="#" class="project-link" target="_blank" rel="noopener noreferrer">
-                <span>🔗</span>
-                <span>Live Demo</span>
-              </a>
-              <a href="#" class="project-link" target="_blank" rel="noopener noreferrer">
-                <span>💻</span>
-                <span>GitHub</span>
-              </a>
+
+            <div class="contact-card">
+              <img src="assets/phoneIcon.png" alt="" class="contact-icon-img">
+              <div class="contact-label">Phone</div>
+              <a href="tel:+919335341603" class="contact-value">9335341603</a>
             </div>
           </div>
-        </div>
-        <!--  
 
-        Project 5
-        <div class="project-card stagger-in">
-          <div class="project-image">🤖</div>
-          <div class="project-content">
-            <h3 class="project-title">AI Chat Assistant</h3>
-            <p class="project-description">
-              Intelligent chatbot powered by natural language processing, providing
-              contextual responses and learning from user interactions.
-            </p>
-            <div class="project-tech">
-              <span class="tech-tag">Python</span>
-              <span class="tech-tag">TensorFlow</span>
-              <span class="tech-tag">Flask</span>
-              <span class="tech-tag">WebSocket</span>
-            </div>
-            <div class="project-links">
-              <a href="#" class="project-link" target="_blank" rel="noopener noreferrer">
-                <span>🔗</span>
-                <span>Live Demo</span>
-              </a>
-              <a href="#" class="project-link" target="_blank" rel="noopener noreferrer">
-                <span>💻</span>
-                <span>GitHub</span>
-              </a>
-            </div>
-          </div>
-        </div>
+          <button hidden class="btn" id="contactBtn" aria-controls="samsungAudio">
+            <span>Play &ldquo;Samsung ka Number&rdquo;</span>
+          </button>
+          <p role="status" id="audioStatus"></p>
 
-        <!-- Project 6
-        <div class="project-card stagger-in">
-          <div class="project-image">📊</div>
-          <div class="project-content">
-            <h3 class="project-title">Data Visualization Dashboard</h3>
-            <p class="project-description">
-              Interactive dashboard for visualizing complex datasets with real-time updates,
-              charts, and customizable widgets for data analysis.
-            </p>
-            <div class="project-tech">
-              <span class="tech-tag">D3.js</span>
-              <span class="tech-tag">React</span>
-              <span class="tech-tag">Node.js</span>
-              <span class="tech-tag">WebSocket</span>
-            </div>
-            <div class="project-links">
-              <a href="#" class="project-link" target="_blank" rel="noopener noreferrer">
-                <span>🔗</span>
-                <span>Live Demo</span>
-              </a>
-              <a href="#" class="project-link" target="_blank" rel="noopener noreferrer">
-                <span>💻</span>
-                <span>GitHub</span>
-              </a>
-            </div>
+          <div class="social-links">
+            <a href="https://github.com/mayank-shriv" class="social-link" target="_blank" rel="noopener noreferrer"
+              aria-label="GitHub Profile" title="GitHub">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                </path>
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/in/mayank-shriv20/" class="social-link" target="_blank"
+              rel="noopener noreferrer" aria-label="LinkedIn Profile" title="LinkedIn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+            <a href="https://www.instagram.com/mayank_shriv07/" class="social-link" target="_blank"
+              rel="noopener noreferrer" aria-label="Instagram Profile" title="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="https://leetcode.com/u/mayank_shriv07/" class="social-link" target="_blank"
+              rel="noopener noreferrer" aria-label="LeetCode Profile" title="LeetCode">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z" />
+              </svg>
+            </a>
           </div>
         </div>
       </div>
-    </div> -->
-  </section>
+    </section>
 
-  <!-- Contact Section -->
-  <section class="section" id="contact">
-    <div class="container">
-      <div class="contact-content">
-        <h2 class="section-title">Get In Touch</h2>
-        <p class="contact-description">
-          I'm always open to new opportunities, collaborations, or just a friendly chat.
-          Feel free to reach out!
-        </p>
+  </main>
 
-        <div class="contact-methods fade-in">
-          <div class="contact-card">
-            <img src="assets/mail.png" alt="Email Icon" class="contact-icon-img">
-            <div class="contact-label">Email</div>
-            <a href="mailto:your.email@example.com" class="contact-value">shrivastavamayank01922@gmail.com</a>
-          </div>
-
-          <div class="contact-card">
-            <img src="assets/phoneIcon.png" alt="Phone Icon" class="contact-icon-img">
-            <div class="contact-label">Phone</div>
-            <a href="tel:+9335341603" class="contact-value">9335341603</a>
-          </div>
-        </div>
-
-        <div class="social-links fade-in">
-          <a href="https://github.com/mayank-shriv" class="social-link" target="_blank" rel="noopener noreferrer"
-            aria-label="GitHub Profile" title="GitHub">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path
-                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
-              </path>
-            </svg>
-          </a>
-          <a href="https://www.linkedin.com/in/mayank-shriv20/" class="social-link" target="_blank"
-            rel="noopener noreferrer" aria-label="LinkedIn Profile" title="LinkedIn">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-              <rect x="2" y="9" width="4" height="12"></rect>
-              <circle cx="4" cy="4" r="2"></circle>
-            </svg>
-          </a>
-          <a href="https://www.instagram.com/mayank_shriv07/" class="social-link" target="_blank"
-            rel="noopener noreferrer" aria-label="Instagram Profile" title="Instagram">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-            </svg>
-          </a>
-          <a href="https://leetcode.com/u/mayank_shriv07/" class="social-link" target="_blank" rel="noopener noreferrer"
-            aria-label="LeetCode Profile" title="LeetCode">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z" />
-            </svg>
-          </a>
-        </div>
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+      <div class="container">
+        <p>&copy; 2026 Mayank Shrivastava. Built with Paseena and lots of Chai</p>
       </div>
-    </div>
-  </section>
+    </footer>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <p>&copy; 2026 Mayank Shrivastava. Built with Paseena and lots of Chai</p>
-    </div>
-  </footer>
+    <!-- Audio for Button Sound Effect -->
+    <audio id="samsungAudio" preload="none">
+      <source src="assets/yehmerasamsoongkanumberhai.mp3" type="audio/mpeg">
+    </audio>
 
-  <!-- Audio for Button Sound Effect -->
-  <audio id="samsungAudio" preload="auto">
-    <source src="assets/yehmerasamsoongkanumberhai.mp3" type="audio/mpeg">
-  </audio>
-
-  <!-- Scripts -->
-  <script src="js/script.js"></script>
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
 </body>
 
 </html>

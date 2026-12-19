@@ -1,0 +1,22 @@
+{
+  "name": "Mayank Shrivastava Portfolio",
+  "short_name": "Portfolio",
+  "description": "Full Stack Developer Portfolio showcasing web development projects and skills",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#394bd5",
+  "icons": [
+    {
+      "src": "assets/code.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "categories": [
+    "portfolio",
+    "developer",
+    "technology"
+  ],
+  "lang": "en-US"
+}
