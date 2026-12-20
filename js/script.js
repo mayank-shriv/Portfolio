@@ -40,40 +40,21 @@ window.addEventListener('scroll', updateNavigation, { passive: true });
 window.addEventListener('resize', updateNavigation);
 updateNavigation();
 
-const button = document.querySelector('#contactBtn');
+const contactLink = document.querySelector('#contactBtn');
 const audio = document.querySelector('#samsungAudio');
-const statusText = document.querySelector('#audioStatus');
 const playerStatus = document.querySelector('#playerStatus');
-const audioLabel = button.querySelector('span');
-const playLabel = audioLabel.textContent;
-let openContactOnEnd = false;
-
-function showAudioMessage(message) {
-  statusText.textContent = message;
-  playerStatus.textContent = message;
-}
 
 function playbackFailed(error) {
-  openContactOnEnd = false;
-  audioLabel.textContent = playLabel;
-  showAudioMessage(error?.name === 'NotAllowedError'
-    ? 'Playback blocked. Use the audio player in Contact.'
-    : 'Could not load the sound. Press Contact Me to retry.');
+  playerStatus.textContent = error?.name === 'NotAllowedError'
+    ? 'Playback blocked. Use the audio player above.'
+    : 'Could not load the sound. Press Contact Me to retry.';
 }
 
-button.hidden = false;
-button.addEventListener('click', async () => {
-  if (!audio.paused) {
-    openContactOnEnd = false;
-    audio.pause();
-    audio.currentTime = 0;
-    showAudioMessage('');
-    return;
-  }
-  openContactOnEnd = true;
-  showAudioMessage('Loading audio...');
+// The link handles navigation independently of audio loading or playback.
+contactLink.addEventListener('click', async event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !audio.paused) return;
+  playerStatus.textContent = 'Loading audio...';
   try {
-    // Keep play() inside the click gesture for mobile browsers.
     if (audio.error) audio.load();
     await audio.play();
   } catch (error) {
@@ -81,22 +62,11 @@ button.addEventListener('click', async () => {
   }
 });
 
-audio.addEventListener('playing', () => {
-  audioLabel.textContent = 'Stop audio';
-  showAudioMessage(audio.muted || audio.volume === 0
-    ? 'Audio is muted. Check the player in Contact.'
-    : '');
-});
-audio.addEventListener('volumechange', () => {
-  if (!audio.paused && !audio.muted && audio.volume > 0) showAudioMessage('');
-});
-audio.addEventListener('pause', () => {
-  audioLabel.textContent = playLabel;
-  if (!audio.ended) openContactOnEnd = false;
-});
-audio.addEventListener('ended', () => {
-  audioLabel.textContent = playLabel;
-  if (openContactOnEnd) document.querySelector('#contact').scrollIntoView();
-  openContactOnEnd = false;
-});
+function updateAudioStatus() {
+  playerStatus.textContent = audio.muted || audio.volume === 0 ? 'Audio is muted.' : '';
+}
+
+audio.addEventListener('playing', updateAudioStatus);
+audio.addEventListener('volumechange', updateAudioStatus);
+audio.addEventListener('pause', () => { playerStatus.textContent = ''; });
 audio.addEventListener('error', () => playbackFailed(audio.error));

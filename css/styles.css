@@ -161,7 +161,7 @@ h3 { font-size: 1.12rem; margin-bottom: 1rem; }
 .contact-audio { margin-block: 1.25rem; }
 .contact-audio label { font: .9rem var(--mono); }
 .contact-audio audio { display: block; width: min(100%, 21rem); margin-top: .5rem; }
-#audioStatus, #playerStatus { font-size: .92rem; color: var(--blue); }
+#playerStatus { font-size: .92rem; color: var(--blue); }
 .social-links { margin-left: -.65rem; }
 .footer { padding-block: 1.5rem; }
 
